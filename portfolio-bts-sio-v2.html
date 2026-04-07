@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ REMPLACE : Ton prénom et nom -->
+  <title>Portfolio BTS SIO — Achachi Solayman | SLAM | Session 2026</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Google Fonts : Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    /* ── Dark mode : préférence système ou sauvegardée ── */
+    const saved = localStorage.getItem('theme');
+    const sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && sys)) document.documentElement.classList.add('dark');
+
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            accent: '#6366f1',   /* Indigo 500 */
+            'accent-light': '#818cf8', /* Indigo 400 */
+            'accent-dim': '#4f46e5', /* Indigo 600 */
+            'accent-glow': 'rgba(99,102,241,0.18)',
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.65s cubic-bezier(0.16,1,0.3,1) both',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(28px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ══════════════════════════════════════════
+       BASE
+    ══════════════════════════════════════════ */
+    :root {
+      --accent: #6366f1;
+      --accent-dim: #4f46e5;
+      --glass-bg-light: rgba(255, 255, 255, 0.72);
+      --glass-bg-dark: rgba(24, 24, 36, 0.72);
+      --glass-border-light: rgba(99, 102, 241, 0.14);
+      --glass-border-dark: rgba(99, 102, 241, 0.22);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ══════════════════════════════════════════
+       GLASSMORPHISM
+    ══════════════════════════════════════════ */
+    .glass {
+      background: var(--glass-bg-light);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border-light);
+    }
+
+    .dark .glass {
+      background: var(--glass-bg-dark);
+      border-color: var(--glass-border-dark);
+    }
+
+    /* ══════════════════════════════════════════
+       NAVIGATION
+    ══════════════════════════════════════════ */
+    .nav-link {
+      position: relative;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.22s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ══════════════════════════════════════════
+       HERO — FOND MAILLÉ SUBTIL
+    ══════════════════════════════════════════ */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ══════════════════════════════════════════
+       SECTION LABEL + TITRE
+    ══════════════════════════════════════════ */
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span.underline-accent {
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-title span.underline-accent::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+
+    /* ══════════════════════════════════════════
+       CARTES PROJET — PREMIUM
+    ══════════════════════════════════════════ */
+    .project-card {
+      position: relative;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(99, 102, 241, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      transition: box-shadow 0.28s ease, transform 0.28s ease, border-color 0.28s ease;
+      overflow: hidden;
+    }
+
+    .dark .project-card {
+      background: rgba(20, 20, 36, 0.85);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+      border-radius: 1.25rem 1.25rem 0 0;
+      opacity: 0;
+      transition: opacity 0.28s;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15), 0 4px 16px rgba(0, 0, 0, 0.08);
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    /* ══════════════════════════════════════════
+       BADGES TECH
+    ══════════════════════════════════════════ */
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid;
+    }
+
+    /* ══════════════════════════════════════════
+       COMPÉTENCES — LISTE
+    ══════════════════════════════════════════ */
+    .skill-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      transition: background 0.15s;
+    }
+
+    .skill-row.active {
+      background: rgba(99, 102, 241, 0.07);
+    }
+
+    .dark .skill-row.active {
+      background: rgba(99, 102, 241, 0.12);
+    }
+
+    .skill-row.inactive {
+      opacity: 0.38;
+    }
+
+    /* ══════════════════════════════════════════
+       BOUTONS ACTION PROJET
+    ══════════════════════════════════════════ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: white;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
+      box-shadow: 0 2px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dim);
+      box-shadow: 0 4px 22px rgba(99, 102, 241, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid;
+      border-color: rgba(99, 102, 241, 0.3);
+      color: var(--accent);
+      background: transparent;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* ══════════════════════════════════════════
+       ZONE CONTEXTE (étiquette colorée)
+    ══════════════════════════════════════════ */
+    .ctx-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid;
+    }
+
+    /* ══════════════════════════════════════════
+       REVEAL AU SCROLL
+    ══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-d1 {
+      transition-delay: 0.08s;
+    }
+
+    .reveal-d2 {
+      transition-delay: 0.16s;
+    }
+
+    .reveal-d3 {
+      transition-delay: 0.24s;
+    }
+
+    /* ══════════════════════════════════════════
+       DIVIDER SECTION
+    ══════════════════════════════════════════ */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.2), transparent);
+      margin: 0 auto;
+      max-width: 64rem;
+    }
+
+    /* ══════════════════════════════════════════
+       VEILLE — ARTICLE CARD
+    ══════════════════════════════════════════ */
+    .article-card {
+      border-radius: 1rem;
+      border: 1px solid;
+      border-color: rgba(99, 102, 241, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .dark .article-card {
+      background: rgba(20, 20, 36, 0.9);
+      border-color: rgba(99, 102, 241, 0.18);
+    }
+
+    .article-card:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* ══════════════════════════════════════════
+       DOCUMENT ROW
+    ══════════════════════════════════════════ */
+    .doc-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(99, 102, 241, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .dark .doc-row {
+      background: rgba(20, 20, 36, 0.9);
+      border-color: rgba(99, 102, 241, 0.18);
+    }
+
+    .doc-row:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.1);
+    }
+
+    /* ══════════════════════════════════════════
+       TIMELINE
+    ══════════════════════════════════════════ */
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<!-- ════════════════════════════════════════════════════════
+     BODY
+════════════════════════════════════════════════════════ -->
+
+<body class="bg-[#f8f8fc] dark:bg-[#0f0f1a] text-zinc-800 dark:text-zinc-100 transition-colors duration-300">
+
+  <!-- ══════════════════════════════════════════
+       NAV — Glassmorphism fixe
+  ══════════════════════════════════════════ -->
+  <nav id="navbar" class="glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+          <!-- ✏️ REMPLACE : Tes initiales (2 lettres) -->
+          <span class="text-white font-bold text-xs leading-none">AS</span>
+        </div>
+        <!-- ✏️ REMPLACE : Prénom NOM -->
+        <span
+          class="font-semibold text-sm text-zinc-800 dark:text-zinc-100 group-hover:text-indigo-500 transition-colors">Achachi
+          Solayman</span>
+      </a>
+
+      <!-- Liens desktop -->
+      <ul class="hidden md:flex items-center gap-8 text-zinc-500 dark:text-zinc-400">
+        <li><a href="#hero" class="nav-link hover:text-indigo-500">Accueil</a></li>
+        <li><a href="#parcours" class="nav-link hover:text-indigo-500">Parcours</a></li>
+        <li><a href="#projets" class="nav-link hover:text-indigo-500">Projets</a></li>
+        <li><a href="#veille" class="nav-link hover:text-indigo-500">Veille</a></li>
+        <li><a href="#certifications" class="nav-link hover:text-indigo-500">Certifications</a></li>
+        <li><a href="#documents" class="nav-link hover:text-indigo-500">Documents</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Dark mode toggle -->
+        <button id="theme-toggle" aria-label="Basculer le thème"
+          class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/30 border border-zinc-200 dark:border-zinc-700/50 transition-all">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-indigo-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-500"></i>
+        </button>
+        <!-- Burger mobile -->
+        <button id="menu-toggle"
+          class="md:hidden p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/50"
+          aria-label="Menu">
+          <i data-lucide="menu" class="w-4 h-4 text-zinc-500 dark:text-zinc-400"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-100 dark:border-zinc-800 px-5 pb-5 pt-3">
+      <ul class="flex flex-col gap-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <li><a href="#hero"
+            class="block py-2 px-3 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600"
+            onclick="closeMobile()">Accueil</a></li>
+        <li><a href="#parcours"
+            class="block py-2 px-3 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600"
+            onclick="closeMobile()">Parcours</a></li>
+        <li><a href="#projets"
+            class="block py-2 px-3 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600"
+            onclick="closeMobile()">Projets</a></li>
+        <li><a href="#veille"
+            class="block py-2 px-3 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600"
+            onclick="closeMobile()">Veille</a></li>
+        <li><a href="#certifications"
+            class="block py-2 px-3 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600"
+            onclick="closeMobile()">Certifications</a></li>
+        <li><a href="#documents"
+            class="block py-2 px-3 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600"
+            onclick="closeMobile()">Documents</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center hero-grid overflow-hidden pt-16">
+
+    <!-- Halos lumineux -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-indigo-500/10 blur-[120px]"></div>
+      <div class="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-violet-500/8 blur-[100px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center"
+      style="animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;">
+
+      <!-- Badge de statut -->
+      <div
+        class="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full glass text-indigo-600 dark:text-indigo-400 text-xs font-semibold tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+        BTS SIO · Option SLAM · Promotion 2024 - 2026
+      </div>
+
+      <!-- Nom -->
+      <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 leading-[1.05]">
+        <!-- ✏️ REMPLACE : Ton Prénom et Nom -->
+        <span class="text-zinc-900 dark:text-white">Achachi</span>
+        <span class="bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent"> Solayman</span>
+      </h1>
+
+      <!-- Tagline -->
+      <p class="text-lg sm:text-xl text-zinc-500 dark:text-zinc-400 font-medium mb-2 max-w-xl mx-auto">
+        <!-- ✏️ REMPLACE : Ta spécialité / accroche -->
+        Développeur d'applications — Solutions Logicielles et Applications Métiers
+      </p>
+
+      <!-- Établissement -->
+      <p class="text-sm text-zinc-400 dark:text-zinc-500 mb-10">
+        <!-- ✏️ REMPLACE : Ton lycée et ville -->
+        📍 Lycée Benjamin Franklin — Orléans
+      </p>
+
+      <!-- CTA -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <!-- ✏️ REMPLACE : href → URL de ton CV PDF -->
+        <a href="#" target="_blank" class="btn-primary">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Télécharger mon CV
+        </a>
+        <!-- ✏️ REMPLACE : href → ton LinkedIn -->
+        <a href="https://linkedin.com/in/solayman-achachi-930b03326" target="_blank" class="btn-ghost">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+          LinkedIn
+        </a>
+        <!-- ✏️ REMPLACE : href → ton GitHub -->
+        <a href="https://github.com/TON_PSEUDO" target="_blank" class="btn-ghost">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          GitHub
+        </a>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="mt-16 animate-bounce text-zinc-300 dark:text-zinc-600">
+        <i data-lucide="chevrons-down" class="w-6 h-6 mx-auto"></i>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════
+       PARCOURS
+  ══════════════════════════════════════════ -->
+  <section id="parcours" class="py-28 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-14 reveal">
+        <p class="section-eyebrow mb-3">01 — Parcours</p>
+        <h2 class="section-title text-zinc-900 dark:text-white">
+          Mon <span class="underline-accent">Parcours</span>
+        </h2>
+      </div>
+
+      <!-- Texte -->
+      <div class="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4 mb-16 reveal reveal-d1">
+        <!-- ✏️ REMPLACE : Rédigez votre parcours sur 2 ans (200–400 mots recommandés) -->
+        <p class="text-lg font-medium text-zinc-700 dark:text-zinc-300">
+          Passionné par le développement web, j'ai effectué mon premier stage chez ALF (Apprendre Le Français) en
+          orientant mon profil vers le Full-Stack.
+        </p>
+        <p>
+          Au cours de ma première année en BTS SIO, j'ai consolidé mes bases en développement et gestion de bases de
+          données. Mes compétences en automatisation se sont affirmées grâce à mon investissement personnel et à mes
+          premières expériences pratiques.
+        </p>
+        <p>
+          Actuellement en deuxième année de BTS SIO (option SLAM) pour l'année scolaire 2025-2026, l'approfondissement
+          des architectures logicielles et des interactions via API me permet de concevoir des solutions plus complexes
+          et interopérables. J'aspire désormais à poursuivre mon parcours vers l'expertise en développement et
+          conception logicielle.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div
+        class="relative pl-8 border-l border-dashed border-indigo-200 dark:border-indigo-900/50 space-y-12 reveal reveal-d2">
+
+        <!-- ── Entrée 1 ── -->
+        <div class="relative">
+          <div class="timeline-dot"></div>
+          <p class="text-xs font-semibold text-indigo-500 uppercase tracking-widest mb-1">Septembre 2024</p>
+          <h3 class="font-bold text-base text-zinc-800 dark:text-zinc-100">Entrée en BTS SIO — Option SLAM</h3>
+          <!-- ✏️ REMPLACE -->
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">Lycée Benjamin Franklin, Orléans</p>
+        </div>
+
+        <!-- ── Entrée 2 : Stage SIO1 ── -->
+        <div class="relative">
+          <div class="timeline-dot" style="background:#6366f1;"></div>
+          <!-- ✏️ REMPLACE : Dates -->
+          <p class="text-xs font-semibold text-indigo-500 uppercase tracking-widest mb-1">26 mai 2025 – 4 juillet 2025
+          </p>
+          <h3 class="font-bold text-base text-zinc-800 dark:text-zinc-100">Stage SIO1 — Développeur</h3>
+          <!-- ✏️ REMPLACE : Entreprise / Ville / Mission -->
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">ALF (Apprendre Le Français), Orléans</p>
+          <p class="text-sm text-zinc-500 dark:text-zinc-400">Création et publication en ligne d'un site web via
+            Renderforest et automatisation de la création de certificats personnalisés.</p>
+        </div>
+
+        <!-- ── Entrée 3 : Stage SIO2 ── -->
+        <div class="relative">
+          <div class="timeline-dot" style="background:#7c3aed;"></div>
+          <!-- ✏️ REMPLACE : Dates -->
+          <p class="text-xs font-semibold text-violet-500 uppercase tracking-widest mb-1">5 janvier 2026 – 13 février
+            2026</p>
+          <h3 class="font-bold text-base text-zinc-800 dark:text-zinc-100">Stage SIO2 — Développeur</h3>
+          <!-- ✏️ REMPLACE : Entreprise / Ville / Mission -->
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">Axereal, Orléans</p>
+          <p class="text-sm text-zinc-500 dark:text-zinc-400">[Mission : ex. Création d'une API REST Laravel + interface
+            Vue.js]</p>
+        </div>
+
+        <!-- ── Entrée 4 ── -->
+        <div class="relative">
+          <div class="timeline-dot" style="background:#a21caf;"></div>
+          <p class="text-xs font-semibold text-fuchsia-500 uppercase tracking-widest mb-1">Juin 2026</p>
+          <h3 class="font-bold text-base text-zinc-800 dark:text-zinc-100">Obtention du BTS SIO</h3>
+          <!-- ✏️ REMPLACE -->
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">[Mention / Suite envisagée]</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════
+       PROJETS
+  ══════════════════════════════════════════ -->
+  <section id="projets"
+    class="py-28 px-6 bg-gradient-to-b from-transparent via-indigo-50/30 dark:via-indigo-950/10 to-transparent">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-14 reveal">
+        <p class="section-eyebrow mb-3">02 — Projets & Réalisations</p>
+        <h2 class="section-title text-zinc-900 dark:text-white mb-4">
+          Mes <span class="underline-accent">Projets</span>
+        </h2>
+        <p class="text-zinc-500 dark:text-zinc-400 max-w-lg text-sm leading-relaxed">
+          Chaque réalisation est documentée selon le référentiel BTS SIO 2023, avec les compétences du Bloc 1 (1.1 à
+          1.6) mobilisées.
+        </p>
+      </div>
+
+      <!-- ════ GRILLE PROJETS ════ -->
+      <!-- ✏️ DUPLIQUE un bloc <article> complet pour ajouter un projet -->
+      <div class="grid lg:grid-cols-2 gap-8">
+
+
+        <!-- ╔══════════════════════════════════════╗
+             ║  PROJET 1 — Stage SIO1               ║
+             ╚══════════════════════════════════════╝ -->
+        <article class="project-card p-8 reveal">
+
+          <!-- En-tête -->
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="flex-1">
+              <!-- ✏️ REMPLACE : Titre du projet -->
+              <h3 class="text-lg font-bold text-zinc-900 dark:text-white leading-tight">
+                Automatisation du flux de gestion des candidatures
+              </h3>
+              <!-- ✏️ REMPLACE : Dates -->
+              <p class="text-xs text-zinc-400 mt-1 font-medium">26 mai 2025 – 4 juillet 2025</p>
+            </div>
+            <!-- Contexte officiel -->
+            <!-- ✏️ REMPLACE : 'Stage SIO1' / 'Stage SIO2' / 'AP' / 'Projet Perso' -->
+            <span
+              class="ctx-tag bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800 shrink-0">
+              <i data-lucide="briefcase" class="w-3 h-3"></i>
+              Stage SIO1
+            </span>
+          </div>
+
+          <!-- ── ZONE 1 : CONTEXTE ── -->
+          <div class="mb-5 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i> Contexte & Missions
+            </p>
+            <!-- ✏️ REMPLACE : Description du contexte de réalisation -->
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Création et publication en ligne d'un site internet complet via Renderforest pour consolider la présence
+              et la valorisation de l'organisation. Conception et développement de scripts d'automatisation via Google
+              Workspace pour la création de certificats personnalisés.
+            </p>
+          </div>
+
+          <!-- ── ZONE 2 : ENVIRONNEMENT TECHNOLOGIQUE (OBLIGATOIRE) ── -->
+          <div class="mb-5">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Environnement Technologique
+            </p>
+            <!-- ✏️ REMPLACE / AJOUTE les technologies réellement utilisées -->
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="tech-badge bg-blue-50  dark:bg-blue-950/40 text-blue-700  dark:text-blue-400  border-blue-200  dark:border-blue-800">Google
+                Apps Script</span>
+              <span
+                class="tech-badge bg-yellow-50 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-800">JavaScript</span>
+              <span
+                class="tech-badge bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800">Google
+                Sheets/Forms API</span>
+              <span
+                class="tech-badge bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800">Renderforest</span>
+            </div>
+          </div>
+
+          <!-- ── ZONE 3 : COMPÉTENCES BLOC 1 (CODES OFFICIELS) ── -->
+          <div class="mb-7">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Compétences Bloc 1 mobilisées
+            </p>
+            <div class="space-y-1">
+              <!-- ✏️ Pour chaque compétence : garde class="skill-row active" si mobilisée,
+                   sinon remplace par class="skill-row inactive" -->
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300">
+                  <strong class="text-indigo-600 dark:text-indigo-400 font-semibold">1.1</strong>
+                  Gérer le patrimoine informatique
+                </span>
+              </div>
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300">
+                  <strong class="text-indigo-600 dark:text-indigo-400 font-semibold">1.2</strong>
+                  Répondre aux incidents et aux demandes d'assistance et d'évolution
+                </span>
+              </div>
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300">
+                  <strong class="text-indigo-600 dark:text-indigo-400 font-semibold">1.3</strong>
+                  Développer la présence en ligne de l'organisation
+                </span>
+              </div>
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300">
+                  <strong class="text-indigo-600 dark:text-indigo-400 font-semibold">1.4</strong>
+                  Travailler en mode projet
+                </span>
+              </div>
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300">
+                  <strong class="text-indigo-600 dark:text-indigo-400 font-semibold">1.5</strong>
+                  Mettre à disposition des utilisateurs un service informatique
+                </span>
+              </div>
+              <div class="skill-row inactive">
+                <i data-lucide="circle" class="w-4 h-4 shrink-0 mt-px"></i>
+                <span>
+                  <strong class="font-semibold">1.6</strong>
+                  Organiser son développement professionnel
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── BOUTONS D'ACTION (bien mis en évidence) ── -->
+          <div class="flex flex-wrap gap-3 pt-5 border-t border-zinc-100 dark:border-zinc-800">
+            <!-- ✏️ REMPLACE : href → lien vers ta documentation -->
+            <a href="#" target="_blank" class="btn-primary">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              Voir la Documentation
+            </a>
+            <!-- ✏️ REMPLACE : href → lien vers ton dépôt Git -->
+            <a href="#" target="_blank" class="btn-ghost">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              Code Source
+            </a>
+          </div>
+        </article>
+        <!-- ╚══ FIN PROJET 1 ══╝ -->
+
+
+        <!-- ╔══════════════════════════════════════╗
+             ║  PROJET 2 — Stage SIO2               ║
+             ╚══════════════════════════════════════╝ -->
+        <article class="project-card p-8 reveal reveal-d1">
+
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="flex-1">
+              <!-- ✏️ REMPLACE -->
+              <h3 class="text-lg font-bold text-zinc-900 dark:text-white leading-tight">
+                Automatisation du suivi d’activité et interopérabilité des services
+              </h3>
+              <!-- ✏️ REMPLACE -->
+              <p class="text-xs text-zinc-400 mt-1 font-medium">5 janvier 2026 – 13 février 2026</p>
+            </div>
+            <!-- ✏️ REMPLACE : contexte -->
+            <span
+              class="ctx-tag bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border-violet-200 dark:border-violet-800 shrink-0">
+              <i data-lucide="briefcase" class="w-3 h-3"></i>
+              Stage SIO2
+            </span>
+          </div>
+
+          <!-- Zone 1 : Contexte -->
+          <div class="mb-5 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i> Missions & Interopérabilité
+            </p>
+            <!-- ✏️ REMPLACE -->
+            <div class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-2">
+              <p><strong>Extraction & Automatisation :</strong> Conception de scripts Python pour récupérer via API
+                (Azure DevOps) des flux JSON et générer des rapports Excel automatisés.</p>
+              <p><strong>Synchronisation :</strong> Intégration d'un calendrier dynamique synchronisé avec Outlook
+                (Microsoft Graph API).</p>
+              <p><strong>Visualisation & Fiabilité :</strong> Dashboard en React pour le suivi de performance, renforcé
+                par une gestion robuste des exceptions et des tests unitaires (Unittest).</p>
+            </div>
+          </div>
+
+          <!-- Zone 2 : Environnement technologique -->
+          <div class="mb-5">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Environnement Technologique
+            </p>
+            <!-- ✏️ REMPLACE -->
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="tech-badge bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800">Python</span>
+              <span
+                class="tech-badge bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800">React</span>
+              <span
+                class="tech-badge bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700">JSON</span>
+              <span
+                class="tech-badge bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-200 dark:border-sky-800">Azure
+                DevOps REST API</span>
+              <span
+                class="tech-badge bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800">Microsoft
+                Graph API</span>
+              <span
+                class="tech-badge bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800">Unittest</span>
+            </div>
+          </div>
+
+          <!-- Zone 3 : Compétences -->
+          <div class="mb-7">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Compétences Bloc 1 mobilisées
+            </p>
+            <div class="space-y-1">
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300"><strong
+                    class="text-violet-600 dark:text-violet-400 font-semibold">1.1</strong> Gérer le patrimoine
+                  informatique</span>
+              </div>
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300"><strong
+                    class="text-violet-600 dark:text-violet-400 font-semibold">1.2</strong> Répondre aux incidents et
+                  aux demandes d'assistance et d'évolution</span>
+              </div>
+              <div class="skill-row inactive">
+                <i data-lucide="circle" class="w-4 h-4 shrink-0 mt-px"></i>
+                <span><strong class="font-semibold">1.3</strong> Développer la présence en ligne de
+                  l'organisation</span>
+              </div>
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300"><strong
+                    class="text-violet-600 dark:text-violet-400 font-semibold">1.4</strong> Travailler en mode
+                  projet</span>
+              </div>
+              <div class="skill-row active">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-500 shrink-0 mt-px"></i>
+                <span class="text-zinc-700 dark:text-zinc-300"><strong
+                    class="text-violet-600 dark:text-violet-400 font-semibold">1.5</strong> Mettre à disposition des
+                  utilisateurs un service informatique</span>
+              </div>
+              <div class="skill-row inactive">
+                <i data-lucide="circle" class="w-4 h-4 shrink-0 mt-px"></i>
+                <span><strong class="font-semibold">1.6</strong> Organiser son développement professionnel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="flex flex-wrap gap-3 pt-5 border-t border-zinc-100 dark:border-zinc-800">
+            <!-- ✏️ REMPLACE les liens -->
+            <a href="#" target="_blank" class="btn-primary">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              Voir la Documentation
+            </a>
+            <a href="#" target="_blank" class="btn-ghost">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              Code Source
+            </a>
+          </div>
+        </article>
+        <!-- ╚══ FIN PROJET 2 ══╝ -->
+
+
+        <!-- ╔══════════════════════════════════════╗
+             ║  PROJET 3 — Activité Professionnelle ║
+             ╚══════════════════════════════════════╝ -->
+        <article class="project-card p-8 reveal lg:col-span-2">
+
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="flex-1">
+              <!-- ✏️ REMPLACE -->
+              <h3 class="text-lg font-bold text-zinc-900 dark:text-white leading-tight">
+                [Titre de l'Activité Professionnelle]
+              </h3>
+              <!-- ✏️ REMPLACE -->
+              <p class="text-xs text-zinc-400 mt-1 font-medium">Octobre – Novembre 2024</p>
+            </div>
+            <!-- ✏️ REMPLACE : contexte = AP -->
+            <span
+              class="ctx-tag bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-200 dark:border-fuchsia-800 shrink-0">
+              <i data-lucide="layers" class="w-3 h-3"></i>
+              Activité Prof. (AP)
+            </span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+
+            <div class="space-y-5">
+              <!-- Zone 1 : Contexte -->
+              <div class="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800">
+                <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                  <i data-lucide="info" class="w-3.5 h-3.5"></i> Contexte
+                </p>
+                <!-- ✏️ REMPLACE -->
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  [Description de l'AP : objectif, livrables, contexte organisationnel, si individuel ou en binôme…]
+                </p>
+              </div>
+
+              <!-- Zone 2 : Environnement technologique -->
+              <div>
+                <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Environnement Technologique
+                </p>
+                <!-- ✏️ REMPLACE -->
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="tech-badge bg-blue-50    dark:bg-blue-950/40   text-blue-700   dark:text-blue-400   border-blue-200   dark:border-blue-800">Python
+                    3.11</span>
+                  <span
+                    class="tech-badge bg-zinc-100   dark:bg-zinc-800      text-zinc-600   dark:text-zinc-300   border-zinc-200   dark:border-zinc-700">SQLite</span>
+                  <span
+                    class="tech-badge bg-cyan-50    dark:bg-cyan-950/40   text-cyan-700   dark:text-cyan-400   border-cyan-200   dark:border-cyan-800">Tkinter</span>
+                  <span
+                    class="tech-badge bg-zinc-100   dark:bg-zinc-800      text-zinc-600   dark:text-zinc-300   border-zinc-200   dark:border-zinc-700">Git</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 3 : Compétences -->
+            <div>
+              <p class="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Compétences Bloc 1 mobilisées
+              </p>
+              <div class="space-y-1">
+                <div class="skill-row active">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-fuchsia-500 shrink-0 mt-px"></i>
+                  <span class="text-zinc-700 dark:text-zinc-300"><strong
+                      class="text-fuchsia-600 dark:text-fuchsia-400 font-semibold">1.1</strong> Gérer le patrimoine
+                    informatique</span>
+                </div>
+                <div class="skill-row inactive">
+                  <i data-lucide="circle" class="w-4 h-4 shrink-0 mt-px"></i>
+                  <span><strong class="font-semibold">1.2</strong> Répondre aux incidents et aux demandes d'assistance
+                    et d'évolution</span>
+                </div>
+                <div class="skill-row inactive">
+                  <i data-lucide="circle" class="w-4 h-4 shrink-0 mt-px"></i>
+                  <span><strong class="font-semibold">1.3</strong> Développer la présence en ligne de
+                    l'organisation</span>
+                </div>
+                <div class="skill-row active">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-fuchsia-500 shrink-0 mt-px"></i>
+                  <span class="text-zinc-700 dark:text-zinc-300"><strong
+                      class="text-fuchsia-600 dark:text-fuchsia-400 font-semibold">1.4</strong> Travailler en mode
+                    projet</span>
+                </div>
+                <div class="skill-row active">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-fuchsia-500 shrink-0 mt-px"></i>
+                  <span class="text-zinc-700 dark:text-zinc-300"><strong
+                      class="text-fuchsia-600 dark:text-fuchsia-400 font-semibold">1.5</strong> Mettre à disposition des
+                    utilisateurs un service informatique</span>
+                </div>
+                <div class="skill-row active">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-fuchsia-500 shrink-0 mt-px"></i>
+                  <span class="text-zinc-700 dark:text-zinc-300"><strong
+                      class="text-fuchsia-600 dark:text-fuchsia-400 font-semibold">1.6</strong> Organiser son
+                    développement professionnel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="flex flex-wrap gap-3 pt-6 border-t border-zinc-100 dark:border-zinc-800 mt-6">
+            <!-- ✏️ REMPLACE les liens -->
+            <a href="#" target="_blank" class="btn-primary">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              Voir la Documentation
+            </a>
+            <a href="#" target="_blank" class="btn-ghost">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              Code Source
+            </a>
+          </div>
+        </article>
+        <!-- ╚══ FIN PROJET 3 ══╝ -->
+
+      </div>
+      <!-- FIN grille projets -->
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════
+       VEILLE TECHNOLOGIQUE
+  ══════════════════════════════════════════ -->
+  <section id="veille" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-14 reveal">
+        <p class="section-eyebrow mb-3">03 — Veille Technologique</p>
+        <h2 class="section-title text-zinc-900 dark:text-white">
+          Veille <span class="underline-accent">Technologique</span>
+        </h2>
+      </div>
+
+      <!-- ── Bloc Méthodologie & Outils (OBLIGATOIRE CONFORMITÉ) ── -->
+      <div class="glass rounded-2xl p-8 mb-10 reveal">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+            <i data-lucide="settings-2" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-zinc-900 dark:text-white">Méthodologie & Organisation de la Veille</h3>
+            <p class="text-xs text-zinc-400">Comment ma démarche de veille est structurée</p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6">
+
+          <!-- Méthode 1 -->
+          <div class="p-4 rounded-xl bg-white/70 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="rss" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+              <span class="font-semibold text-sm text-zinc-800 dark:text-zinc-200">Collecte</span>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Utilisation de l'agrégateur <strong>Feedly</strong> pour centraliser les flux RSS de sites experts (ZDNet,
+              Programmez!, documentation développeur Google/Microsoft).
+            </p>
+          </div>
+
+          <!-- Méthode 2 -->
+          <div class="p-4 rounded-xl bg-white/70 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="filter" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+              <span class="font-semibold text-sm text-zinc-800 dark:text-zinc-200">Sélection</span>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Analyse hebdomadaire des technologies émergentes pour identifier des solutions d'optimisation de workflow.
+            </p>
+          </div>
+
+          <!-- Méthode 3 -->
+          <div class="p-4 rounded-xl bg-white/70 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="linkedin" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+              <span class="font-semibold text-sm text-zinc-800 dark:text-zinc-200">Identité Numérique</span>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Partage régulier des synthèses sur mon profil <strong>LinkedIn</strong> afin de gérer mon image
+              professionnelle et mon projet de carrière.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Thèmes & Outils ── -->
+      <div class="grid sm:grid-cols-2 gap-6 mb-10 reveal reveal-d1">
+
+        <!-- Thèmes -->
+        <div class="glass rounded-2xl p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+              <i data-lucide="compass" class="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400"></i>
+            </div>
+            <h3 class="font-bold text-sm text-zinc-900 dark:text-white">Thèmes de Veille</h3>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+              <span><strong class="text-zinc-700 dark:text-zinc-300">Axe 1 :</strong> Automatisation des processus
+                métiers et de l'interopérabilité des services Cloud (Google Workspace, Azure DevOps, Microsoft
+                Graph).</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-violet-500 shrink-0"></span>
+              <span><strong class="text-zinc-700 dark:text-zinc-300">Axe 2 :</strong> Évolution des frameworks
+                JavaScript (React) et sécurisation des échanges de données via API REST.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Outils -->
+        <div class="glass rounded-2xl p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+              <i data-lucide="wrench" class="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400"></i>
+            </div>
+            <h3 class="font-bold text-sm text-zinc-900 dark:text-white">Outils Utilisés</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="tech-badge bg-orange-50  dark:bg-orange-950/40  text-orange-700  dark:text-orange-400  border-orange-200  dark:border-orange-800">
+              <i data-lucide="rss" class="w-3 h-3"></i> Feedly
+            </span>
+            <span
+              class="tech-badge bg-blue-50    dark:bg-blue-950/40    text-blue-700    dark:text-blue-400    border-blue-200    dark:border-blue-800">
+              <i data-lucide="linkedin" class="w-3 h-3"></i> LinkedIn
+            </span>
+            <span
+              class="tech-badge bg-zinc-100   dark:bg-zinc-800       text-zinc-700    dark:text-zinc-300    border-zinc-200    dark:border-zinc-700">
+              <i data-lucide="newspaper" class="w-3 h-3"></i> ZDNet
+            </span>
+            <span
+              class="tech-badge bg-zinc-100   dark:bg-zinc-800       text-zinc-700    dark:text-zinc-300    border-zinc-200    dark:border-zinc-700">
+              <i data-lucide="newspaper" class="w-3 h-3"></i> Programmez!
+            </span>
+            <span
+              class="tech-badge bg-teal-50    dark:bg-teal-950/40    text-teal-700    dark:text-teal-400    border-teal-200    dark:border-teal-800">
+              <i data-lucide="file-text" class="w-3 h-3"></i> Docs officielles
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Grille d'articles ── -->
+      <div class="reveal reveal-d2">
+        <h3 class="font-bold text-base text-zinc-800 dark:text-zinc-100 mb-5 flex items-center gap-2">
+          <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-500"></i>
+          Articles & Ressources sélectionnés
+        </h3>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Article 1 -->
+          <article class="article-card p-5 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wide">Article 1</span>
+              <span
+                class="tech-badge bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800 text-[0.65rem]">Python
+                & JSON</span>
+            </div>
+            <h4
+              class="font-semibold text-sm text-zinc-800 dark:text-zinc-100 mb-2 group-hover:text-indigo-500 transition-colors leading-snug">
+              Optimisation Python : Nouvelles méthodes de parsing JSON pour les flux de données massifs.
+            </h4>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Exploration des bibliothèques et approches pour traiter de grands volumes de données JSON de manière
+              performante.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400 font-medium">Veille Tech</span>
+              <a href="#"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors">
+                Lire <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="article-card p-5 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wide">Article 2</span>
+              <span
+                class="tech-badge bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800 text-[0.65rem]">Cybersécurité</span>
+            </div>
+            <h4
+              class="font-semibold text-sm text-zinc-800 dark:text-zinc-100 mb-2 group-hover:text-indigo-500 transition-colors leading-snug">
+              Sécurité des APIs : Gestion des tokens OAuth2 et protection des endpoints sensibles.
+            </h4>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Bonnes pratiques pour la sécurisation des architectures REST via OAuth2 et la prévention des failles de
+              sécurité.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400 font-medium">Veille Tech</span>
+              <a href="#"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors">
+                Lire <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="article-card p-5 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wide">Article 3</span>
+              <span
+                class="tech-badge bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800 text-[0.65rem]">React</span>
+            </div>
+            <h4
+              class="font-semibold text-sm text-zinc-800 dark:text-zinc-100 mb-2 group-hover:text-indigo-500 transition-colors leading-snug">
+              Frameworks Web : L'impact de React 18 sur la fluidité des interfaces de gestion.
+            </h4>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Analyse du rendu concourant de React 18 et son amélioration des performances dans les interfaces riches.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400 font-medium">Veille Tech</span>
+              <a href="#"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors">
+                Lire <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="article-card p-5 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wide">Article 4</span>
+              <span
+                class="tech-badge bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800 text-[0.65rem]">DevOps</span>
+            </div>
+            <h4
+              class="font-semibold text-sm text-zinc-800 dark:text-zinc-100 mb-2 group-hover:text-indigo-500 transition-colors leading-snug">
+              DevOps : L'automatisation des pipelines de tests unitaires avec Azure Pipelines.
+            </h4>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Mise en place de l'intégration et du déploiement continus via Azure Pipelines pour sécuriser les
+              déploiements.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400 font-medium">Veille Tech</span>
+              <a href="#"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors">
+                Lire <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article class="article-card p-5 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wide">Article 5</span>
+              <span
+                class="tech-badge bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400 border-green-200 dark:border-green-800 text-[0.65rem]">Automatisation</span>
+            </div>
+            <h4
+              class="font-semibold text-sm text-zinc-800 dark:text-zinc-100 mb-2 group-hover:text-indigo-500 transition-colors leading-snug">
+              Google Apps Script : Nouvelles fonctionnalités du moteur V8 (Lien avec Stage 1).
+            </h4>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Exploitation du nouveau moteur V8 pour l'optimisation et l'accélération des scripts d'automatisation
+              Google Workspace.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400 font-medium">Veille Tech</span>
+              <a href="#"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors">
+                Lire <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 6 -->
+          <article class="article-card p-5 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wide">Article 6</span>
+              <span
+                class="tech-badge bg-fuchsia-50 dark:bg-fuchsia-950/40 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-200 dark:border-fuchsia-800 text-[0.65rem]">No-Code</span>
+            </div>
+            <h4
+              class="font-semibold text-sm text-zinc-800 dark:text-zinc-100 mb-2 group-hover:text-indigo-500 transition-colors leading-snug">
+              No-Code & Low-Code : L'hybridation des outils avec des scripts personnalisés.
+            </h4>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              L'impact de l'intégration d'outils comme Renderforest avec du code sur-mesure pour la communication (Lien
+              avec Stage 1).
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400 font-medium">Veille Tech</span>
+              <a href="#"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors">
+                Lire <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════
+       CERTIFICATIONS
+  ══════════════════════════════════════════ -->
+  <section id="certifications"
+    class="py-28 px-6 bg-gradient-to-b from-transparent via-indigo-50/20 dark:via-indigo-950/10 to-transparent">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-14 reveal">
+        <p class="section-eyebrow mb-3">04 — Certifications</p>
+        <h2 class="section-title text-zinc-900 dark:text-white">
+          <span class="underline-accent">Certifications</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- ✏️ DUPLIQUE pour chaque certification -->
+
+        <!-- Certif 1 -->
+        <div class="glass rounded-2xl p-6 flex flex-col gap-4 reveal">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+            <i data-lucide="award" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          </div>
+          <div>
+            <!-- ✏️ REMPLACE -->
+            <h3 class="font-bold text-sm text-zinc-900 dark:text-white">PIX — Certification Numérique</h3>
+            <!-- ✏️ REMPLACE -->
+            <p class="text-xs text-zinc-400 mt-1">Obtenu en Juin 2024</p>
+          </div>
+          <!-- ✏️ REMPLACE -->
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed flex-1">
+            Certification nationale des compétences numériques, niveau [score/niveau obtenu].
+          </p>
+          <!-- ✏️ REMPLACE : href → lien vers le badge/attestation -->
+          <a href="#" target="_blank"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors mt-auto">
+            <i data-lucide="external-link" class="w-3 h-3"></i> Voir le badge
+          </a>
+        </div>
+
+        <!-- Certif 2 -->
+        <div class="glass rounded-2xl p-6 flex flex-col gap-4 reveal reveal-d1">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5 text-violet-600 dark:text-violet-400"></i>
+          </div>
+          <div>
+            <!-- ✏️ REMPLACE -->
+            <h3 class="font-bold text-sm text-zinc-900 dark:text-white">[Nom de la certification 2]</h3>
+            <!-- ✏️ REMPLACE -->
+            <p class="text-xs text-zinc-400 mt-1">[Date ou "En cours"]</p>
+          </div>
+          <!-- ✏️ REMPLACE -->
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed flex-1">
+            [Description courte de cette certification et de ce qu'elle valide]
+          </p>
+          <a href="#" target="_blank"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-500 hover:text-violet-400 transition-colors mt-auto">
+            <i data-lucide="external-link" class="w-3 h-3"></i> Voir le badge
+          </a>
+        </div>
+
+        <!-- Slot vide -->
+        <div
+          class="glass rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[200px] border-dashed reveal reveal-d2">
+          <i data-lucide="plus-circle" class="w-8 h-8 text-zinc-300 dark:text-zinc-600 mb-2"></i>
+          <p class="text-xs text-zinc-400 font-medium">Ajouter une certification</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+
+  <!-- ══════════════════════════════════════════
+       DOCUMENTS & ANNEXES
+  ══════════════════════════════════════════ -->
+  <section id="documents" class="py-28 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-14 reveal">
+        <p class="section-eyebrow mb-3">05 — Documents</p>
+        <h2 class="section-title text-zinc-900 dark:text-white">
+          Documents & <span class="underline-accent">Annexes</span>
+        </h2>
+        <p class="mt-4 text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
+          Tous les documents officiels requis pour la certification BTS SIO 2023, accessibles en un clic pour la
+          commission d'interrogation.
+        </p>
+      </div>
+
+      <div class="space-y-4 reveal">
+
+        <!-- ── Document 1 : TABLEAU DE SYNTHÈSE (libellé officiel) ── -->
+        <div class="doc-row group">
+          <div
+            class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center shrink-0">
+            <i data-lucide="table-2" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <!-- Libellé officiel obligatoire -->
+            <h3
+              class="font-semibold text-sm text-zinc-900 dark:text-white group-hover:text-indigo-500 transition-colors">
+              Tableau de synthèse des réalisations - Session 2026
+            </h3>
+            <p class="text-xs text-zinc-400 mt-0.5 font-medium">Format .xlsx · Référentiel BTS SIO 2023</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="hidden sm:inline-flex items-center gap-1 text-xs text-zinc-400 font-medium">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Annexe 6-1
+            </span>
+            <!-- ✏️ REMPLACE : href → chemin vers ton fichier XLSX -->
+            <a href="#" download="Tableau_Synthese_ACHACHI_SOLAYMAN.xlsx" class="btn-primary text-xs py-2 px-4">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Télécharger
+            </a>
+          </div>
+        </div>
+
+        <!-- ── Document 2 : Attestation Stage SIO1 ── -->
+        <div class="doc-row group">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center shrink-0">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3
+              class="font-semibold text-sm text-zinc-900 dark:text-white group-hover:text-indigo-500 transition-colors">
+              Attestation de stage — SIO 1
+            </h3>
+            <!-- ✏️ REMPLACE : Entreprise et dates -->
+            <p class="text-xs text-zinc-400 mt-0.5 font-medium">.pdf · ALF — 26 mai 2025 – 4 juillet 2025</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="hidden sm:inline-flex items-center gap-1 text-xs text-zinc-400 font-medium">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> SIO 1
+            </span>
+            <!-- ✏️ REMPLACE : href → lien PDF -->
+            <a href="#" download="Attestation_Stage_1_ACHACHI_SOLAYMAN.pdf"
+              class="inline-flex items-center gap-1.5 text-xs py-2 px-4 rounded-lg font-semibold btn-ghost">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Télécharger
+            </a>
+          </div>
+        </div>
+
+        <!-- ── Document 3 : Attestation Stage SIO2 ── -->
+        <div class="doc-row group">
+          <div
+            class="w-12 h-12 rounded-xl bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center shrink-0">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-violet-600 dark:text-violet-400"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3
+              class="font-semibold text-sm text-zinc-900 dark:text-white group-hover:text-indigo-500 transition-colors">
+              Attestation de stage — SIO 2
+            </h3>
+            <!-- ✏️ REMPLACE : Entreprise et dates -->
+            <p class="text-xs text-zinc-400 mt-0.5 font-medium">.pdf · Axereal — 5 janvier 2026 – 13 février 2026</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="hidden sm:inline-flex items-center gap-1 text-xs text-zinc-400 font-medium">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> SIO 2
+            </span>
+            <!-- ✏️ REMPLACE : href → lien PDF -->
+            <a href="#" download="Attestation_Stage_2_ACHACHI_SOLAYMAN.pdf"
+              class="inline-flex items-center gap-1.5 text-xs py-2 px-4 rounded-lg font-semibold btn-ghost">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Télécharger
+            </a>
+          </div>
+        </div>
+
+        <!-- ── Document 4 : CV ── -->
+        <div class="doc-row group">
+          <div
+            class="w-12 h-12 rounded-xl bg-fuchsia-100 dark:bg-fuchsia-900/40 flex items-center justify-center shrink-0">
+            <i data-lucide="user-square-2" class="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3
+              class="font-semibold text-sm text-zinc-900 dark:text-white group-hover:text-indigo-500 transition-colors">
+              Curriculum Vitae
+            </h3>
+            <!-- ✏️ REMPLACE : Ton Prénom Nom -->
+            <p class="text-xs text-zinc-400 mt-0.5 font-medium">.pdf · Achachi Solayman — 2026</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <!-- ✏️ REMPLACE : href → chemin CV PDF -->
+            <a href="#" download="CV_ACHACHI_SOLAYMAN.pdf"
+              class="inline-flex items-center gap-1.5 text-xs py-2 px-4 rounded-lg font-semibold btn-ghost">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Télécharger
+            </a>
+          </div>
+        </div>
+
+        <!-- ✏️ AJOUTE D'AUTRES DOCUMENTS : duplique un bloc doc-row ci-dessus -->
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="border-t border-indigo-100 dark:border-indigo-950/50 py-12 px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-3">
+
+      <!-- Logo -->
+      <div class="flex items-center justify-center gap-2 mb-5">
+        <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center">
+          <!-- ✏️ REMPLACE : Initiales -->
+          <span class="text-white font-bold text-xs">AS</span>
+        </div>
+        <!-- ✏️ REMPLACE : Ton nom -->
+        <span class="font-semibold text-sm text-zinc-600 dark:text-zinc-400">Achachi Solayman</span>
+      </div>
+
+      <p class="text-xs text-zinc-400">
+        © 2026 — BTS SIO · Option SLAM · Portfolio Professionnel
+      </p>
+      <p class="text-xs text-zinc-500">
+        Construit avec HTML5 · Tailwind CSS · Lucide Icons · Police Inter
+      </p>
+
+      <!-- ⚠️ MENTION OBLIGATOIRE POUR LA COMMISSION (conformité référentiel) -->
+      <div
+        class="mt-6 inline-flex items-start gap-2.5 px-5 py-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-left max-w-xl mx-auto">
+        <i data-lucide="info" class="w-4 h-4 text-indigo-500 shrink-0 mt-px"></i>
+        <p class="text-xs text-indigo-700 dark:text-indigo-300 leading-relaxed">
+          <strong>Note à la commission d'interrogation :</strong> Toutes les sources, documentations techniques et
+          preuves de réalisation sont accessibles sur demande lors de l'entretien.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+    /* ── Icônes Lucide ── */
+    lucide.createIcons();
+
+    /* ── Dark mode toggle ── */
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      lucide.createIcons();
+    });
+
+    /* ── Menu mobile ── */
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    function closeMobile() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    /* ── Navbar : ombre au scroll ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('shadow-xl', window.scrollY > 12);
+    }, { passive: true });
+
+    /* ── Révélation au scroll (IntersectionObserver) ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+</body>
+
+</html>
